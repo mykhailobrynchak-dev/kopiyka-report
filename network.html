@@ -655,11 +655,11 @@ details.glossary[open] summary:after{content:'Приховати'}
     document.getElementById('finTable').innerHTML = html;
 
     const gmvDatasets = showBrandSplit
-      ? BRANDS.map(br => ({ type: 'bar', label: br, data: fin.map(r => brandGmvFor(r.period)[br] || 0), backgroundColor: BRAND_COLORS[br], yAxisID: 'y', stack: 'gmv', borderRadius: 2 }))
-          .concat([{ type: 'line', label: 'Замовлення', data: fin.map(r => r.orders), borderColor: '#1A1A2E', yAxisID: 'y1', tension: .3, pointRadius: 4, ...dashSeg(raw) }])
+      ? BRANDS.map(br => ({ type: 'bar', label: br, data: fin.map(r => brandGmvFor(r.period)[br] || 0), backgroundColor: BRAND_COLORS[br], yAxisID: 'y', stack: 'gmv', borderRadius: 2, order: 1 }))
+          .concat([{ type: 'line', label: 'Замовлення', data: fin.map(r => r.orders), borderColor: '#1A1A2E', borderWidth: 3, yAxisID: 'y1', tension: .3, pointRadius: 4, order: 0, ...dashSeg(raw) }])
       : [
-          { type: 'bar', label: 'GMV, ₴', data: fin.map(r => r.gmv_uah), backgroundColor: 'rgba(52,209,134,.45)', yAxisID: 'y', borderRadius: 4 },
-          { type: 'line', label: 'Замовлення', data: fin.map(r => r.orders), borderColor: '#1A1A2E', yAxisID: 'y1', tension: .3, pointRadius: 4, ...dashSeg(raw) }
+          { type: 'bar', label: 'GMV, ₴', data: fin.map(r => r.gmv_uah), backgroundColor: 'rgba(52,209,134,.45)', yAxisID: 'y', borderRadius: 4, order: 1 },
+          { type: 'line', label: 'Замовлення', data: fin.map(r => r.orders), borderColor: '#1A1A2E', borderWidth: 3, yAxisID: 'y1', tension: .3, pointRadius: 4, order: 0, ...dashSeg(raw) }
         ];
     const gmvOpts = dualY('GMV ₴', 'Замовлення');
     if (showBrandSplit) {
